@@ -15,14 +15,14 @@ The JSCAD applications execute the script, generate shapes, apply transforms, pe
 operations, and render the result for viewing.
 
 ```js jscad
-import { colorize, cylinder, subtract, translate, union } from '@jscad/modeling'
+import { colorize, cylinder, subtract, translate, union, TAU } from '@jscad/modeling'
 
 export const main = () => {
   const body = cylinder({ radius: 20, height: 8 })
   const spindle = cylinder({ radius: 4, height: 14 })
   const bolts = [0, 1, 2, 3].map((i) =>
     translate(
-      [Math.cos(i * Math.PI / 2) * 13, Math.sin(i * Math.PI / 2) * 13, 0],
+      [Math.cos(i * TAU / 4) * 13, Math.sin(i * TAU / 4) * 13, 0],
       cylinder({ radius: 2, height: 10 })
     )
   )
@@ -31,7 +31,7 @@ export const main = () => {
 }
 ```
 
-## How the guide is organised
+## How the Guide is Organised
 
 | Page | What it covers |
 | --- | --- |
@@ -49,10 +49,11 @@ export const main = () => {
 | [Colors](./colors.md) | Applying color, and converting between color spaces |
 | [Measurements](./measurements.md) | Asking a shape about its size and position |
 
-## Importing the modeling library
+## Importing the Modeling Library
 
-In v3 every modeling function is exported directly from `@jscad/modeling`. Import
-only what a design uses:
+All modeling functions are exported from `@jscad/modeling`,
+allowing designs to import only the functions being used.
+This keeps designs small and compact.
 
 ```js
 import { cuboid, rotateZ, subtract } from '@jscad/modeling'
@@ -68,23 +69,21 @@ const { cuboid } = require('@jscad/modeling').primitives
 const { subtract } = require('@jscad/modeling').booleans
 ```
 
-The namespaces still exist in v3 for compatibility, but the flat exports are the
-documented way to write new designs.
+The v2 namespaces still exist in v3 for compatibility, but should be considered obsolete.
 
 :::
 
-## Shapes are never modified
+## Shapes are Never Modified
 
-Every primitive, transform and operation **returns a new shape** and leaves its
-inputs untouched. This is worth internalising early, because it is the single most
-common source of confusion:
+One key point to remember is that operations always **return a new shape**
+and leave the orginal shape untouched.
 
 ```js
-const myshape = circle({ radius: 5 })
-scale([2, 2], myshape) // discarded — myshape is unchanged
+const mycircle = circle({ radius: 5 })
+const newshape = scale([2, 2], mycircle) // mycircle is unchanged
 ```
 
-To keep a result, assign it:
+If the old shape is unnecessary then assign to the same variable:
 
 ```js
 let myshape = circle({ radius: 5 })

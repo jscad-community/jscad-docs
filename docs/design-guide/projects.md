@@ -5,8 +5,8 @@ sidebar_position: 4
 
 # Projects
 
-As a design grows, the need for smaller, reusable parts becomes obvious. That is the
-point at which to reach for a *project*.
+As a design grows, the need for smaller, reusable parts becomes obvious.
+That is the starting point of a *project*.
 
 A project is a directory containing several files, each holding part of the design.
 A design for an RC car, for instance, has parts worth separating:
@@ -20,16 +20,18 @@ rc-car/
   tire.js
 ```
 
-## The entry point
+## The Entry Point
 
-`index.js` is the entry point. Its `main` function creates each of the pieces, moves
-them into position, and returns the complete design.
+The `index.js` file is the entry point, and contains the `main` function to create each of the pieces,
+move them into position, and assemble the final design.
 
 ```js
+import { translate } from '@jscad/modeling'
+
+// parts
 import { chassis } from './chassis.js'
 import { body } from './body.js'
 import { tire } from './tire.js'
-import { translate } from '@jscad/modeling'
 
 export const main = (params) => {
   const wheelbase = params.wheelbase
@@ -45,7 +47,7 @@ export const main = (params) => {
 }
 ```
 
-Each part file exports the function that builds it:
+Each part is organized as a seperate file, e.g. `tire.js`, that declares the functions to build the part:
 
 ```js
 // tire.js
@@ -59,24 +61,23 @@ export const tire = ({ tireRadius = 12, tireWidth = 8 }) => subtract(
 
 :::info[Changed in v3]
 
-Parts are imported as ES modules, and paths include the file extension:
+Parts are imported by specifying the file path:
 
 ```js
-// v3
 import { tire } from './tire.js'
-
-// v2
-const tire = require('./tire')
 ```
 
-Note the `.js` — ES modules do not resolve extensions the way CommonJS did.
+NOTE: The file path must include the `.js` file extension.
 
 :::
 
-## Declaring the project a module
+## Declaring the Project
 
-Add a `package.json` next to `index.js` with `"type": "module"`, so that the files
-are treated as ES modules:
+Finally, create a file named `package.json` inside the directory
+in order to declare the the project as single JavaScript module.
+This allows other projects to import parts from this project.
+
+The `main` field names the entry point, i.e. the file containing the `main` function.
 
 ```json
 {
@@ -89,10 +90,10 @@ are treated as ES modules:
 }
 ```
 
-The `main` field names the entry point. Drag the whole folder onto a JSCAD instance,
-or point the CLI at it, and the project is loaded as one design.
+Once ready, drag-n-drop the whole directory onto the JSCAD UI,
+and the project is loaded as a single design.
 
-## Parameters across files
+## Parameters Across Files
 
 Parts can declare their own parameters, and the entry point can gather them up. This
 keeps each part responsible for its own inputs.
@@ -137,7 +138,7 @@ export const main = (params) => {
 Sub-folders work exactly as you would expect — `./subFolder/sphereShape.js` above is
 an ordinary relative import.
 
-## Including external geometry
+## Including External Geometry
 
 Projects can also hold external formats such as STL. Place the file in the project
 directory alongside the other parts:

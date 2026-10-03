@@ -5,9 +5,9 @@ sidebar_position: 3
 
 # Design Parameters
 
-A design becomes interactive by exporting a second function,
-`getParameterDefinitions()`. The JSCAD applications turn what it returns into a form,
-and pass the values the reader chooses into `main`.
+A design becomes interactive by exporting a second function, `getParameterDefinitions()`.
+The JSCAD application transforms the parameter definitions into a form for input.
+And whatever is input is passed as values to the `main` function of the design.
 
 ```js jscad
 import { cuboid, subtract, translate } from '@jscad/modeling'
@@ -27,13 +27,13 @@ export const main = (params) => subtract(
 )
 ```
 
-The examples on this site render with each parameter's initial value. In the JSCAD
-applications the same design gains a panel of inputs.
+NOTE: The above design uses the `initial` value of each parameter.
 
-## Declaring parameters
+## Declaring Parameters
 
-`getParameterDefinitions()` returns an array of objects. Each one needs at least a
-`name` and a `type`; `caption` is the label shown to the reader.
+The `getParameterDefinitions()` function returns an array of definitions.
+Each definition needs at least a `name` and a `type`.
+In addition, a `caption` provides context to the reader.
 
 ```js
 export const getParameterDefinitions = () => [
@@ -42,7 +42,8 @@ export const getParameterDefinitions = () => [
 ]
 ```
 
-The values arrive as a single object, keyed by `name`:
+The selected values are passed to the `main` function as a single object,
+where each parameter `name` contains the selected value:
 
 ```js
 export const main = (params) => {
@@ -52,7 +53,7 @@ export const main = (params) => {
 }
 ```
 
-## Parameter types
+## Parameter Types
 
 Parameters are rendered as fields on an HTML form, so the available types follow
 [HTML input types](https://www.w3schools.com/html/html_form_input_types.asp).
@@ -97,6 +98,8 @@ export const main = (params) => colorize(hexToRgb(params.color), sphere())
 The `choice` type presents a drop-down list. `captions` are what the reader sees;
 `values` are what `main` receives.
 
+NOTE: If `captions` is omitted, the values themselves are shown.
+
 ```js jscad
 import { cuboid, roundedCuboid } from '@jscad/modeling'
 
@@ -116,12 +119,12 @@ export const main = (params) => params.rounded
   : cuboid({ size: [20, 20, 20] })
 ```
 
-If `captions` is omitted, the values themselves are shown.
+NOTE: The above design uses the `initial` value of each parameter.
 
-## Grouping parameters
+## Grouping Parameters
 
 Long forms are easier to read when broken into sections. A `group` parameter starts a
-new section; `initial: 'open'` or `initial: 'closed'` sets whether it begins expanded.
+new section; `initial: 'open'` or `initial: 'closed'` sets whether the group is initially expanded.
 
 ```js
 export const getParameterDefinitions = () => [
