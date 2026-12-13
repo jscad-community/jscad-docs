@@ -16,11 +16,11 @@ const config: Config = {
 
   // Where the site is published today. If it ever moves to its own domain,
   // this is the pair to change - baseUrl must match the path it is served from.
-  url: 'https://receter.github.io',
+  url: 'https://jscad-community.github.io',
   baseUrl: '/jscad-docs/',
 
-  organizationName: 'jscad',
-  projectName: 'OpenJSCAD.org',
+  organizationName: 'jscad-community',
+  projectName: 'jscad-docs',
 
   onBrokenLinks: 'throw',
 
@@ -36,7 +36,7 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: 'docs',
-          editUrl: 'https://github.com/jscad/OpenJSCAD.org/tree/V3/',
+          editUrl: 'https://github.com/jscad-community/jscad-docs/tree/main/',
         },
         blog: false,
         theme: {
