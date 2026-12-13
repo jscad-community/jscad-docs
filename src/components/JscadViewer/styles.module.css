@@ -15,87 +15,25 @@
   border-radius: var(--ifm-code-border-radius) var(--ifm-code-border-radius) 0 0;
 }
 
-.viewport {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 0 0 var(--ifm-code-border-radius) var(--ifm-code-border-radius);
-  background: var(--ifm-background-surface-color);
-  /* Drags are read here rather than on the canvas, which the viewer owns and replaces. */
-  cursor: grab;
-  touch-action: pan-y;
+/*
+ * The 3D view comes from @receter/jscad-viewer. Its overlay is themed through custom
+ * properties, mapped here onto Infima's so it follows the site's palette and modes.
+ */
+.viewer {
+  --jscad-viewer-border: var(--ifm-color-emphasis-300);
+  --jscad-viewer-radius: var(--ifm-code-border-radius);
+  --jscad-viewer-surface: var(--ifm-background-surface-color);
+  --jscad-viewer-background: var(--ifm-background-color);
+  --jscad-viewer-muted: var(--ifm-color-emphasis-600);
+  --jscad-viewer-danger: var(--ifm-color-danger-dark);
+  --jscad-viewer-code-background: var(--ifm-color-emphasis-100);
+  --jscad-viewer-text: var(--ifm-color-content);
 }
 
-.viewport:active {
-  cursor: grabbing;
-}
-
-/* Filled by the viewer with a canvas of its own making. */
-.canvasHost {
-  position: absolute;
-  inset: 0;
-}
-
-.canvasHost canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hint,
-.reset {
-  position: absolute;
-  bottom: 0.5rem;
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: var(--ifm-color-emphasis-600);
-  pointer-events: none;
-  user-select: none;
-}
-
-.hint {
-  left: 0.75rem;
-}
-
-.reset {
-  right: 0.5rem;
-  padding: 0.15rem 0.6rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: var(--ifm-code-border-radius);
-  background: var(--ifm-background-color);
-  cursor: pointer;
-  pointer-events: auto;
-  opacity: 0;
-  transition: opacity 150ms ease;
-}
-
-.viewport:hover .reset,
-.reset:focus-visible {
-  opacity: 1;
-}
-
-.error {
-  position: absolute;
-  inset: 0;
-  /* Covers the viewport, so it must not keep offering the grab cursor. */
-  cursor: default;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 1rem 1.25rem;
-  background: var(--ifm-background-surface-color);
-  color: var(--ifm-color-danger-dark);
-}
-
-.error pre {
-  margin: 0;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.8rem;
-  white-space: pre-wrap;
-  background: var(--ifm-color-emphasis-100);
-  color: var(--ifm-color-content);
+/* Joined to the code block above it. */
+.viewer::part(viewport) {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 /*
@@ -121,7 +59,7 @@
     border-radius: var(--ifm-code-border-radius) 0 0 var(--ifm-code-border-radius);
   }
 
-  .sideBySide .viewport {
+  .sideBySide .viewer::part(viewport) {
     border-left: 0;
     border-radius: 0 var(--ifm-code-border-radius) var(--ifm-code-border-radius) 0;
   }
